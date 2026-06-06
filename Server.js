@@ -2,7 +2,7 @@ const express = require("express");
 const mongoose = require("mongoose");
 const cors = require("cors");
 
-const MONGO_URL = process.env.MONGO_URL;
+const MONGO_URL = process.env.MONGO_URL || "mongodb+srv://mrgugan24_db_user:gugan%232007@petadaption.rtcc4u8.mongodb.net/?retryWrites=true&w=majority&appName=petadaption";
 console.log("MONGO_URL set:", MONGO_URL ? "YES" : "NO");
 
 const app = express();
