@@ -1,7 +1,9 @@
 const express = require("express");
 const mongoose = require("mongoose");
 const cors = require("cors");
-require("dotenv").config();
+
+const MONGO_URL = process.env.MONGO_URL;
+console.log("MONGO_URL set:", MONGO_URL ? "YES" : "NO");
 
 const app = express();
 app.use(express.json());
@@ -23,7 +25,7 @@ app.listen(PORT, () => {
     console.log(`MONGO_URL set: ${process.env.MONGO_URL ? 'YES' : 'NO'}`);
 });
 
-mongoose.connect(process.env.MONGO_URL, {
+mongoose.connect(MONGO_URL, {
     serverSelectionTimeoutMS: 30000,
     socketTimeoutMS: 45000,
 })
