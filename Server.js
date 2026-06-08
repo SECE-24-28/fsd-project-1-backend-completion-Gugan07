@@ -1,9 +1,9 @@
 const express = require("express");
 const mongoose = require("mongoose");
 const cors = require("cors");
+require("dotenv").config();
 
-const MONGO_URL = process.env.MONGO_URL || "mongodb+srv://mrgugan24_db_user:gugan%232007@petadaption.rtcc4u8.mongodb.net/?retryWrites=true&w=majority&appName=petadaption";
-console.log("MONGO_URL set:", MONGO_URL ? "YES" : "NO");
+const MONGO_URL = process.env.MONGO_URL;
 
 const app = express();
 app.use(express.json());
@@ -20,14 +20,18 @@ app.get("/", (req, res) => {
 
 const PORT = process.env.PORT || 5000;
 
-app.listen(PORT, () => {
-    console.log(`Server running on port ${PORT}`);
-    console.log(`MONGO_URL set: ${process.env.MONGO_URL ? 'YES' : 'NO'}`);
-});
-
 mongoose.connect(MONGO_URL, {
-    serverSelectionTimeoutMS: 30000,
-    socketTimeoutMS: 45000,
+    serverSelectionTimeoutMS: 60000,
+    socketTimeoutMS: 60000,
+    connectTimeoutMS: 60000,
+    bufferCommands: false,
 })
-    .then(() => console.log("MongoDB connected successfully"))
-    .catch((err) => console.log("MongoDB connection failed:", err.message));
+.then(() => {
+    console.log("MongoDB connected successfully");
+    app.listen(PORT, () => {
+        console.log(`Server running on port ${PORT}`);
+    });
+})
+.catch((err) => {
+    console.log("MongoDB connection failed:", err.message);
+});
